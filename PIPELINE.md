@@ -74,7 +74,7 @@ Videos, voices and pictures stay as files; the database keeps only their paths.
 
 ## Safety
 - The database listens only on this laptop. No password or key in any file, script, chat or in git.
-- The private GitHub repository gets only the table plan and scripts, never the data.
+- The public GitHub repository gets only the table plan and scripts, never the data.
 - Backup of the database to E: once a week, when F1 is done.
 - Ollama text is a draft, never a source. Nothing it writes goes into a video unchecked.
 - No automatic posting. The user posts.

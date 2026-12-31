@@ -9,7 +9,7 @@ Request: $ARGUMENTS
 
 **The videos are serious.** No jokes in the words, voice, pictures, sounds or post.
 
-Explain to the user in short, simple English; they are a beginner. The videos are in Burmese only, for a Burmese audience.
+Explain to the user in short, simple English. The videos are in Burmese only, for a Burmese audience.
 
 **Folder:** `E:\claude idea folder\conspiracy-burmese`. Status, next episodes and the future plan: `PIPELINE.md` there.
 
@@ -41,7 +41,7 @@ How to make a strong hook:
 - Line 2 must make the question bigger, not explain it. Give the answer late.
 - Test: would it still be true if a careful viewer checked the source? If not, change it.
 
-## Grow the audience (user, 2026-12-31: serious works, 10K views in 2 days)
+## Grow the audience (user, 2026-12-31: the serious videos work)
 - **Rare topics first:** stories most Burmese viewers have not heard, with a real unanswered question and good sources. Mix Myanmar and world stories. Check that the page has not told it.
 - End with a question that two people can answer differently. No "share this or else", no begging, no false promise.
 - First line of the post = the hook in other words. The sources go in the first comment.
@@ -145,7 +145,7 @@ Clean-up keeps: finished videos and posts, facts, script, shot list, small scene
 - Facts, safety and the final film check are never skipped.
 
 ## Save the workflow (user: "Yes, every time")
-After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, check for private details, commit, and push to the PRIVATE repository `cthuhane-thai/trust-me-bro-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Never make it public.
+After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, check for private details, commit, and push to the PUBLIC repository `cthuhane-thai/trust-me-bro-myanmar` without asking. The user made it public on 2026-12-31, so everyone can read it: workflow files only, no videos, voices, pictures, episode folders, unpublished scripts, personal details, passwords, keys or Facebook numbers. If something private is needed, ask first.
 
 When a rule changes, rewrite the old rule. Never leave the old one in the file with a "wins over" note.
 
