@@ -94,7 +94,7 @@ T['YONE'] = '<div style="font:bold 170px Pyidaungsu;color:#fff6e0;background:#d6
 import pics6; T = {k: v for k, v in T.items() if k in set(CARDS) | {'MIST', 'VIG', 'STARF', 'GLOW', 'GLOWR', 'GLOWB', 'RING', 'CONE', 'LINE', 'MOON', 'PAPER', 'QCARD', 'FOLLOW', 'FOLLOWED', 'YONE', 'MAPMM', 'STREAK'}}; T.update(pics6.make(svg, tx, page, paperbg, S2, AUS, card))
 T = {k: v if not isinstance(v, str) else v for k, v in T.items()}
 if __name__ == '__main__':
-    if 'subs' not in sys.argv: make(T, D + '/pics', most=1024, cell=1200); sheet(D + '/pics', list(T), D + '/sheet_text.png', cols=10, w=210, h=230); print(len(T), 'pictures')
+    if 'subs' not in sys.argv: make(T, D + '/pics', most=1024, cell=1200); __import__('shutil').copy(D + '/../../logo/logo round small.png', D + '/pics/LOGO.png'); sheet(D + '/pics', list(T), D + '/sheet_text.png', cols=10, w=210, h=230); print(len(T), 'pictures')
     import story1 as S; sub = {f"SUB{n}_{k}": card('subt', ' '.join(f'<span style="white-space:nowrap">{w}</span>' for w in t.split())) for n in S.ROW for k, (_, _, t) in enumerate(S.parts(n))}
     make(sub, D + '/pics', cell=600, per=8); tall = [(n, Image.open(f'{D}/pics/{n}.png').size) for n in sub]; print(len(sub), 'subtitles; more than two lines:', [x for x in tall if x[1][1] > 215], 'highest', max(x[1][1] for x in tall), 'widest', max(x[1][0] for x in tall))
     for n in S.ROW: assert ''.join(t for *_, t in S.parts(n)).replace(' ', '') == ROWS[n].replace(' ', ''), ('subtitle text differs from the script', n)

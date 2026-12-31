@@ -173,3 +173,13 @@ The cartoonist and animator (the director and the builder) must be as sarcastic 
 - Report in at most 10 short lines: result, problems, file paths. Do not repeat the script or the files.
 - Facts, safety and the final film check are never skipped.
 - Main session: work alone. For a normal 1 minute video use at most one agent, the critic, once on the script. Copy the build folder of the last finished episode and change only what is new.
+
+## Scene code for a new episode (saved 2026-12-31)
+
+`kit/base/` holds the working scene code of the newest finished film. Never delete it. For a new episode:
+1. Copy `kit/base/` to `<episode>/build2/`; make empty `pics/` and `parts/`.
+2. Write `lines.json`, `voice.txt`, `2-script.md` and `3-shots.md` (`| S01 | row; picture |`; S44 = Follow, S45 = sign-off).
+3. New for each film: `shots_e.py` (scenes), a pictures file called from `cards1.py` with new `CARDS`, new models at the end of `props1.py`, `SPLIT` in `story1.py`, `ITEMS` (evidence board) in `shotkit.py`, chapters in `act1.py`.
+4. Timing guide, `python times.py .. "guide voice - Thiha"`, `python cards1.py`, then `queue.ps1 "sheet:S01-S08"` for small check pictures.
+5. At night: voice, 2-minute break, `rebuild.ps1 -Voice "final voice"`, `python check_mix.py`, sheets, `render_parts.ps1 -Width 540`, then `-Width 1080`.
+6. After the video is accepted, copy better general code back to `kit/base/` and push.

@@ -11,7 +11,7 @@ def sfx(n, t, g=1.): SFX.append((round(t, 3), n, g))
 def hit(name, *t): HITS.setdefault(name, []).extend(t)   # punchlines: music stops just before; also the check pictures
 CORNER = (3.25, -5.25, 0)
 def put(name, cam, men={}, things={}, pics={}, light='CASE', spot=None, torch=None, corner=True, vig=1.):
-    t0, t1 = S.span(name); th = dict(things); pc = {'VIG': ('VIG', dict(xy=(540, 960), at=None, w=1100, turn=0, seen=(-1e9, 1e9), a=lambda t: vig)), 'WM': ('WMARK', dict(xy=(168, 1478), at=None, w=250, turn=0, seen=(-1e9, 1e9), a=lambda t: .78)), **pics}   # WM = the page watermark, whole film
+    t0, t1 = S.span(name); th = dict(things); pc = {'VIG': ('VIG', dict(xy=(540, 960), at=None, w=1100, turn=0, seen=(-1e9, 1e9), a=lambda t: vig)), 'WM': ('LOGO', dict(xy=(968, 142), at=None, w=160, turn=0, seen=(-1e9, 1e9), a=lambda t: .94)), **pics}   # WM = the page watermark, whole film
     if corner: th['corner'] = ('MapCorner', at(*CORNER))
     for n in range(S.SHOT[name][0], S.SHOT[name][1] + 1):
         P = S.parts(n)
