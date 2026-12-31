@@ -1,13 +1,13 @@
 ---
-name: funny-conspiracy-myanmar
+name: trust-me-bro
 description: Makes a serious Burmese-voice mystery explainer of about 1 minute for the Facebook page ယုံပါ ဘရို (project folder conspiracy-burmese), about a conspiracy, legend or unsolved mystery from Myanmar or the world, with strong hooks and 3D stickmen rendered in Blender. No jokes. Use when the user asks for a conspiracy, mystery or legend video in Burmese, a new topic or script for this series, to continue an episode in progress, or about the future plan with Ollama and PostgreSQL.
 argument-hint: "[topic, step to continue, or empty for ideas]"
 ---
-# Funny Conspiracy Myanmar (page: ယုံပါ ဘရို)
+# Trust Me Bro Myanmar (page: ယုံပါ ဘရို)
 
 Request: $ARGUMENTS
 
-"Funny" is only the old project name. **The videos are serious.** No jokes in the words, voice, pictures, sounds or post.
+**The videos are serious.** No jokes in the words, voice, pictures, sounds or post.
 
 Explain to the user in short, simple English; they are a beginner. The videos are in Burmese only, for a Burmese audience.
 
@@ -145,7 +145,7 @@ Clean-up keeps: finished videos and posts, facts, script, shot list, small scene
 - Facts, safety and the final film check are never skipped.
 
 ## Save the workflow (user: "Yes, every time")
-After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, check for private details, commit, and push to the PRIVATE repository `cthuhane-thai/funny-conspiracy-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Never make it public.
+After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, check for private details, commit, and push to the PRIVATE repository `cthuhane-thai/trust-me-bro-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Never make it public.
 
 When a rule changes, rewrite the old rule. Never leave the old one in the file with a "wins over" note.
 

@@ -1,6 +1,6 @@
-# Funny Conspiracy Myanmar (page ယုံပါ ဘရို): status and future plan
+# Trust Me Bro Myanmar (page ယုံပါ ဘရို): status and future plan
 
-Rewritten 2026-12-31. How a video is made (style, hooks, voice, look, laptop rules, 13 steps) is in the skill `/funny-conspiracy-myanmar`; the copy is `claude/skill/SKILL.md`. This file holds only the status and the plan. Old versions are in the git history.
+Rewritten 2026-12-31. How a video is made (style, hooks, voice, look, laptop rules, 13 steps) is in the skill `/trust-me-bro`; the copy is `claude/skill/SKILL.md`. This file holds only the status and the plan. Old versions are in the git history.
 
 ## Finished videos (in READY TO POST)
 Metal From The Sky, Ghost Ship, Meat Rain, City That Does Not Exist, Emu War. The user posts them and says the serious ones do well on Facebook.

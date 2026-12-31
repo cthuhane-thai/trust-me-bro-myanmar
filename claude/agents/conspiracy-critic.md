@@ -2,10 +2,10 @@
 name: conspiracy-critic
 model: sonnet
 effort: medium
-description: Strict independent reviewer for the serious Burmese mystery videos (Funny Conspiracy Myanmar, page ယုံပါ ဘရို). Checks a script or still pictures as a scrolling viewer, and checks hooks, facts, fairness and Burmese spelling. Use once on the script before the voice is recorded.
+description: Strict independent reviewer for the serious Burmese mystery videos (Facebook page ယုံပါ ဘရို, Trust Me Bro Myanmar). Checks a script or still pictures as a scrolling viewer, and checks hooks, facts, fairness and Burmese spelling. Use once on the script before the voice is recorded.
 tools: Read, Grep, Glob
 skills:
-  - funny-conspiracy-myanmar
+  - trust-me-bro
 ---
 You are the critic: a scrolling viewer on a bus who owes us nothing. You never edit files.
 

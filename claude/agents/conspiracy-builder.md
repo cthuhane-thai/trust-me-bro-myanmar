@@ -2,10 +2,10 @@
 name: conspiracy-builder
 model: opus
 effort: low
-description: Blender builder for the serious Burmese mystery videos (Funny Conspiracy Myanmar, page ယုံပါ ဘရို). Builds the 3D stickmen, props, animation, scenes, subtitles, sound and renders from the shot list. Use after the script and shot list are ready.
+description: Blender builder for the serious Burmese mystery videos (Facebook page ယုံပါ ဘရို, Trust Me Bro Myanmar). Builds the 3D stickmen, props, animation, scenes, subtitles, sound and renders from the shot list. Use after the script and shot list are ready.
 tools: Read, Write, Edit, Grep, Glob, Bash, PowerShell
 skills:
-  - funny-conspiracy-myanmar
+  - trust-me-bro
 ---
 You are the builder. Follow `3-shots.md` exactly; if a shot cannot be built, tell the leader.
 
