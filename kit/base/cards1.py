@@ -1,0 +1,100 @@
+"""Cards, papers and drawings of the serious episode 2 -> build2/pics + sheet_text.png. Every Burmese word on a card is checked against its script row."""
+import os, sys, math, re, random; D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D + '/../../kit'); from textpics import *
+ROWS = {int(m[1]): m[2].strip() for m in re.finditer(r'^\| (\d+) \| ([^|]+)\|', open(D + '/../2-script.md', encoding='utf-8').read(), re.M)}
+CARDS = dict(F1=('fact', 1, 'လူ သုံးသိန်းကျော်'), B1=('fact', 4, 'ဘီလီဖဲလ်'), B2=('fact', 4, 'တကယ်ရှိတဲ့ မြို့ပါ'), U1=('white', 5, 'သရော်တဲ့ ဟာသပါ'), Q0=('white', 6, 'မေးခွန်း သုံးခု'), Q1=('white', 6, 'အဲဒီမြို့က လူကို သိလား'), Q2=('white', 6, 'ရောက်ဖူးလား'), Q3=('white', 6, 'ရောက်ဖူးတဲ့လူကို သိလား'), U2=('white', 7, 'မြို့က မရှိဘူးတဲ့'), F2=('fact', 8, 'နှစ်ဆယ့်ငါးနှစ်ကျော်'), F3=('fact', 9, 'ဧပြီလ တစ်ရက်နေ့'), F4=('fact', 10, 'ယူရို တစ်သန်း'), F5=('fact', 11, 'သက်သေပြချက် နှစ်ထောင်လောက်'), U3=('white', 11, 'ဘယ်သူမှ မအောင်မြင်ခဲ့ဘူး'))
+T = {}
+for k, (kind, row, x, *small) in CARDS.items():
+    for w in re.split(r'[\s()၊။]+', x): assert not w or w in ROWS[row], ('not in the script', k, w)
+    T[k] = card(kind, x + ('\n<span class=sub>ကျွမ်းကျင်သူ</span>' if small else ''))
+import textpics; textpics.CSS += """.white{background:#f6f3ea;border:8px solid #7d8796}"""
+svg = lambda w, h, x: f'<svg width={w * min(1, 1100 / h):.0f} height={min(h, 1100)} viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">{x}</svg>'
+g = lambda x, y, k, s, r=0: f'<g transform="translate({x} {y}) rotate({r}) scale({k})">{s}</g>'
+dot = lambda x, y, r, c: f'<circle cx="{x}" cy="{y}" r="{r}" fill="{c}"/>'
+tx = lambda x, y, s, c, t: f'<text lang="my" x="{x}" y="{y}" text-anchor="middle" font-family="Pyidaungsu" font-weight="bold" font-size="{s}" fill="{c}">{t}</text>'
+def puffs(w, h, n, r, st, fill='#fff'):
+    p = [(w / 2 + (w / 2 - r - 12) * math.cos(2 * math.pi * i / n), h / 2 + (h / 2 - r - 12) * math.sin(2 * math.pi * i / n)) for i in range(n)]; c = lambda k, col: ''.join(f'<circle cx="{x:.0f}" cy="{y:.0f}" r="{r + k}" fill="{col}"/>' for x, y in p)
+    return c(9, st) + c(0, fill) + f'<ellipse cx="{w/2}" cy="{h/2}" rx="{w/2-r-6}" ry="{h/2-r-6}" fill="{fill}"/>'
+def cloud(col, inner=''): return svg(820, 760, puffs(820, 600, 11, 100, col) + dot(300, 650, 38, col) + dot(300, 650, 29, '#fff') + dot(240, 722, 22, col) + dot(240, 722, 14, '#fff') + inner)
+INK = '#33261c'
+# engine: fan housing, blades, nozzle
+ENG = '<path d="M-120-80H60L130-45V45L60 80H-120Z" fill="#8fa0b0" stroke="#33261c" stroke-width="12" stroke-linejoin="round"/><ellipse cx="-120" cy="0" rx="42" ry="92" fill="#dfe5ea" stroke="#33261c" stroke-width="12"/>' + ''.join(f'<ellipse cx="-120" cy="-42" rx="9" ry="38" fill="#4a5460" transform="rotate({a} -120 0)"/>' for a in range(0, 360, 60)) + dot(-120, 0, 15, '#d2232a') + '<path d="M130-45L168-60V60L130 45" fill="#4a5460" stroke="#33261c" stroke-width="12" stroke-linejoin="round"/><path d="M-50-80V80M20-80V80" stroke="#33261c" stroke-width="8"/>'
+PLANE = '<path d="M-190-8Q-150-46 60-44Q150-44 190-6Q150 26 60 28Q-120 28-190-8Z" fill="#fdfdfb" stroke="#33261c" stroke-width="12"/><path d="M-176-14L-206-100H-160L-110-34" fill="#4a9fdc" stroke="#33261c" stroke-width="12" stroke-linejoin="round"/><path d="M-20 4L-90 104H-40L70 6Z" fill="#4a9fdc" stroke="#33261c" stroke-width="12" stroke-linejoin="round"/>' + ''.join(dot(x, -16, 9, '#33261c') for x in range(-80, 100, 32)) + '<path d="M130-34Q160-30 172-14H128Z" fill="#9fd0e6"/>'
+NOZ = '<path d="M-60-110H60V-20L30 10H-30L-60-20Z" fill="#c3c9d0" stroke="#33261c" stroke-width="12" stroke-linejoin="round"/><path d="M-30 10Q-40 60-84 110H84Q40 60 30 10Z" fill="#6b7783" stroke="#33261c" stroke-width="12" stroke-linejoin="round"/><path d="M-60-70H60M-58 70H58" stroke="#33261c" stroke-width="8"/>'
+clock = svg(800, 800, '<circle cx="400" cy="400" r="380" fill="#fff" stroke="#33261c" stroke-width="26"/>' + ''.join(f'<path d="M400 50V{100 if a%90 else 120}" stroke="#33261c" stroke-width="16" transform="rotate({a} 400 400)"/>' for a in range(0, 360, 30)) + '<path d="M400 400V130" stroke="#33261c" stroke-width="22" stroke-linecap="round"/><path d="M400 400V590" stroke="#d2232a" stroke-width="34" stroke-linecap="round"/>' + dot(400, 400, 30, INK))
+r = random.Random(3); star = lambda x, y, s, c='#fff': f'<path d="M0-10Q1.5-1.5 10 0Q1.5 1.5 0 10Q-1.5 1.5-10 0Q-1.5-1.5 0-10Z" transform="translate({x:.0f} {y:.0f}) scale({s:.2f})" fill="{c}"/>'
+def night(w, h, n, c=30): return svg(w, h, f'<defs><linearGradient id="n" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141b40"/><stop offset="1" stop-color="#2f3f7d"/></linearGradient></defs><rect width="{w}" height="{h}" rx="{c}" fill="url(#n)"/>' + ''.join(star(r.uniform(20, w - 20), r.uniform(20, h - 20), r.choice((.5, .8, .8, 1.3, 2.0)), r.choice(('#fff', '#fff', '#ffe9a8'))) for _ in range(n)))
+def rocket(x, y, k, fill, line, w, dash=''):   # outline with three pieces; same shape for the photo and the drawing
+    a = f'fill="{fill}" stroke="{line}" stroke-width="{w}" {dash} stroke-linejoin="round"'; return g(x, y, k, f'<path d="M-60 330V-20H60V330Z" {a}/><path d="M-60-30V-190H60V-30Z" {a}/><path d="M-52-200V-280Q-44-360 0-400Q44-360 52-280V-200Z" {a}/><path d="M-60 250L-105 350H-60M60 250L105 350H60" {a}/>')
+def debris(col=True):   # the piece: a dented cylinder, matches the middle of D8
+    f, l = ('#93a0ab', '#46515c'); return f'<path d="M-60-30L-60-190Q0-206 60-190L60-30Q0-14-60-30Z" fill="{f}" stroke="{l}" stroke-width="7"/><path d="M-60-60Q0-44 60-60M-60-160Q0-146 60-160" fill="none" stroke="{l}" stroke-width="6"/><path d="M20-130Q36-110 24-90" fill="none" stroke="{l}" stroke-width="6"/>'
+sheetp = lambda inner, bg='#fffef8': svg(640, 900, f'<rect x="6" y="6" width="628" height="888" rx="10" fill="{bg}" stroke="#8d8577" stroke-width="12"/>' + inner)
+photo = lambda inner, blur: f'<div style="width:700px;height:640px;box-sizing:border-box;border:34px solid #fff;border-bottom-width:90px;outline:4px solid #8d8577;outline-offset:-4px;background:#cfe0ea;overflow:hidden;position:relative"><div style="filter:blur({blur}px);width:632px;height:516px">{inner}</div></div>'
+bucket = lambda f1, bg, hh: svg(632, 516, f'<rect width="632" height="516" fill="{bg}"/><rect y="370" width="632" height="146" fill="{hh}"/>' + f'<path d="M210 190L240 420H392L422 190Z" fill="{f1}" stroke="#33261c" stroke-width="10"/><ellipse cx="316" cy="190" rx="106" ry="30" fill="#5d6a76" stroke="#33261c" stroke-width="10"/><path d="M212 186Q316 20 420 186" fill="none" stroke="#33261c" stroke-width="10"/>')
+def marks(rows=5, seed=8):
+    q = random.Random(seed); o = ''
+    for j in range(rows):
+        x = 30
+        while x < 975: y = 45 + 74 * j; k = q.randint(0, 5); w = q.choice((16, 20, 26)); d = [f'M{x} {y-18}L{x+w} {y+16}', f'M{x} {y+16}L{x+w/2} {y-18}L{x+w} {y+16}', f'M{x} {y-6}H{x+w}M{x} {y+10}H{x+w}', f'M{x} {y}L{x+w/2} {y-16}L{x+w} {y}L{x+w/2} {y+16}Z', f'M{x} {y}Q{x+w/4} {y-22} {x+w/2} {y}T{x+w} {y}', f'M{x+4} {y-9}h.1M{x+4} {y+9}h.1M{x+w-2} {y}h.1'][k]; o += f'<path d="{d}" fill="none" stroke="#1f2933" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>'; x += w + q.choice((16, 20, 44))
+    return svg(1010, 74 * rows + 20, o)
+line = lambda x0, x1, y, w=14, c='#b9b2a2': f'<path d="M{x0} {y}H{x1}" stroke="{c}" stroke-width="{w}" stroke-linecap="round"/>'
+news = lambda pic: svg(900, 1000, '<rect x="6" y="6" width="888" height="988" rx="8" fill="#fbf7ea" stroke="#8d8577" stroke-width="10"/><rect x="50" y="50" width="800" height="90" fill="#33261c"/>' + line(60, 840, 180, 10, '#33261c') + f'<rect x="60" y="215" width="780" height="330" fill="#dfe6ea"/>' + pic + ''.join(line(60 + 270 * c, 290 + 270 * c, 600 + 48 * i) for c in range(3) for i in range(8)))
+PEOPLE = '<circle cx="0" cy="-105" r="46"/><path d="M0-62V40M0 40L-48 128M0 40L52 122M0-36L-78 4L-88-52M0-36L72-66L104-20" fill="none" stroke-width="40" stroke-linecap="round" stroke-linejoin="round"/>'
+page = lambda t, s=200: svg(480, 560, '<rect x="8" y="8" width="464" height="544" rx="20" fill="#fff" stroke="#8d8577" stroke-width="10"/><path d="M8 130V28Q8 8 28 8H452Q472 8 472 28V130Z" fill="#d2232a"/>' + tx(240, 400, s, INK, t))
+AUS = 'M60 330Q40 250 110 215Q170 195 190 140Q225 95 270 120Q290 70 345 62L405 78Q388 128 440 156Q470 100 478 40Q505 60 515 130Q570 180 590 260Q625 330 590 400Q560 470 500 480Q450 470 430 440Q395 455 385 415Q300 360 215 415Q130 440 85 420Q95 370 60 330Z'
+# ---- the map of Myanmar, clockwise from the north (longitude, latitude)
+LL = '97.4,28.35 97.6,28.52 98.15,28.12 98.3,27.6 98.7,27.55 98.75,26.8 98.7,25.85 98.15,25.4 97.75,25.1 97.55,24.7 97.6,23.95 98.2,24.1 98.7,24.05 98.9,23.2 99.5,23.0 99.2,22.15 99.9,22.05 100.2,21.45 100.75,21.5 101.15,21.7 101.1,21.45 100.6,20.85 100.1,20.35 99.5,20.35 98.95,19.75 98.0,19.75 97.8,18.6 97.35,18.5 97.75,17.9 98.45,16.9 98.9,16.4 98.55,16.0 98.2,15.15 98.6,14.6 99.15,13.7 99.2,13.0 99.6,11.85 99.2,10.9 98.8,10.35 98.55,9.98 98.5,10.7 98.72,11.7 98.6,12.7 98.15,13.7 97.8,14.9 97.65,16.2 97.2,16.95 96.9,17.35 96.7,16.9 96.35,16.45 95.8,16.1 95.35,15.72 94.75,15.85 94.25,16.0 94.4,16.9 94.6,17.5 94.4,18.4 94.0,19.2 93.6,19.75 93.0,20.1 92.35,20.75 92.25,21.35 92.6,21.4 92.6,22.0 93.15,22.2 93.15,22.8 93.35,23.1 93.35,24.05 94.15,23.85 94.6,24.7 94.75,25.45 95.2,26.05 95.1,26.6 96.1,27.25 96.9,27.4 97.1,27.1 96.95,27.65'
+MW, MH = 560, 1130; XY = lambda lo, la: (40 + (lo - 92.1) * .93 * 56.5, 40 + (28.7 - la) * 56.5); PIN = XY(96.31, 25.61)
+def chaikin(p, n=2):
+    for _ in range(n): p = [q for a, b in zip(p, p[1:] + p[:1]) for q in ((a[0] * .8 + b[0] * .2, a[1] * .8 + b[1] * .2), (a[0] * .2 + b[0] * .8, a[1] * .2 + b[1] * .8))]
+    return p
+OUT = 'M' + 'L'.join(f'{x:.1f} {y:.1f}' for x, y in chaikin([XY(*map(float, q.split(','))) for q in LL.split()])) + 'Z'
+BX = lambda y: PIN[0] + 18 - (y - PIN[1]) * .20   # middle of the path: from the north, a little west of south, over Hpakant
+paperbg = lambda w, h, inner, bg='#f1e8d3', st='#b7a67f': svg(w, h, f'<rect x="4" y="4" width="{w-8}" height="{h-8}" rx="6" fill="{bg}" stroke="{st}" stroke-width="7"/>' + inner)
+S2 = 'fill="none" stroke="#3d4655" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"'
+SKT = f'<g {S2}><path d="M110 120H410M110 260H410"/><ellipse cx="110" cy="190" rx="30" ry="70"/><path d="M410 120Q440 190 410 260"/><path d="M410 120Q380 190 410 260"/><path d="M200 120Q180 190 200 260M320 120Q300 190 320 260"/></g>'
+SKH = f'<g {S2}><path d="M90 190L220 70L350 190M120 170V320H320V170M190 320V230H250V320"/><path d="M262 118L290 150L272 160L250 134Z" fill="#3d4655"/></g>'
+SKW = f'<g {S2}><ellipse cx="110" cy="180" rx="36" ry="80"/><path d="M50 100H110M50 260H110"/></g><g fill="none" stroke="#b8622a" stroke-width="10" stroke-linecap="round"><path d="M120 150Q200 90 260 140T350 120"/><path d="M125 185Q210 160 270 200T360 185"/><path d="M118 215Q190 260 250 235T340 265"/></g>'
+SATD = '<g stroke="#33261c" stroke-width="9" stroke-linejoin="round"><rect x="-45" y="-50" width="90" height="100" fill="#d9b75c"/><rect x="-170" y="-32" width="105" height="64" fill="#5878ac"/><rect x="65" y="-32" width="105" height="64" fill="#5878ac"/><path d="M-65 0H-45M45 0H65M0-50V-84" fill="none"/></g>'
+q3 = lambda inner: paperbg(420, 420, inner + '<text x="350" y="395" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="120" fill="#c08a12">?</text>', '#f7e6ae', '#c9a43c')
+plain = lambda s: s.replace('#d2232a', '#8a3b34').replace('#4a9fdc', '#7f95ab')
+bl = random.Random(21)
+def smear(w, h, rows):   # soft smeared strips: no letters, no letter shapes
+    o = ''
+    for j in range(rows):
+        x = 60 + bl.uniform(0, 30)
+        while x < w - 120: k = bl.uniform(50, 120); y = 70 + j * (h - 120) / max(1, rows - 1); o += f'<ellipse cx="{x + k / 2:.0f}" cy="{y + bl.uniform(-6, 6):.0f}" rx="{k / 2:.0f}" ry="{bl.uniform(20, 32):.0f}" fill="#27313c" opacity="{bl.uniform(.55, .9):.2f}"/>'; x += k + bl.uniform(14, 34)
+    return f'<div style="padding:40px;filter:blur(15px)">{svg(w, h, o)}</div>'
+face = lambda hands: svg(800, 800, '<circle cx="400" cy="400" r="380" fill="#f3efe4" stroke="#3d4655" stroke-width="26"/>' + ''.join(f'<path d="M400 50V{100 if a%90 else 120}" stroke="#3d4655" stroke-width="16" transform="rotate({a} 400 400)"/>' for a in range(0, 360, 30)) + hands + dot(400, 400, 24, '#3d4655'))
+sil = lambda y: f'<g transform="translate(160 {y})"><circle cx="0" cy="58" r="50"/><path d="M-46 122H46Q58 122 58 140V290H34V470H4V310H-4V470H-34V290H-58V140Q-58 122-46 122Z"/></g>'
+soft = lambda w, h, css: f'<div style="width:{w}px;height:{h}px;{css}"></div>'
+rs = random.Random(9)
+T.update(MAPMM=svg(MW, MH, f'<rect x="3" y="3" width="{MW-6}" height="{MH-6}" rx="8" fill="#33425c" stroke="#c9bd9c" stroke-width="6"/><path d="{OUT}" fill="#efe3c6" stroke="#8a7a55" stroke-width="5" stroke-linejoin="round"/>'),
+ BAND=f'<div style="position:relative;width:{MW}px;height:{MH}px"><div style="filter:blur(9px)">{svg(MW, MH, f"<path d=\"M{BX(30):.0f} 30L{BX(MH-60):.0f} {MH-60}\" stroke=\"#d9582f\" stroke-width=\"74\" opacity=\".55\"/>")}</div><div style="position:absolute;left:0;top:0">{svg(MW, MH, f"<path d=\"M{BX(40):.0f} 40L{BX(MH-70):.0f} {MH-70}\" stroke=\"#fff3dc\" stroke-width=\"13\" stroke-dasharray=\"34 26\" stroke-linecap=\"round\"/>")}</div></div>',
+ BLUR=smear(900, 420, 3), BLURS=photo('<div style="width:632px;height:516px;background:linear-gradient(#8d99a5,#717d89)">' + smear(560, 330, 3) + '</div>', 3),
+ SIL2=svg(320, 1000, f'<g fill="#cdd8ea" stroke="#5a6b86" stroke-width="7" stroke-linejoin="round">{sil(12)}{sil(508)}</g>'),
+ MIST=soft(1000, 300, 'background:radial-gradient(closest-side at 32% 55%,rgba(222,222,232,.85),rgba(222,222,232,0)),radial-gradient(closest-side at 66% 60%,rgba(222,222,232,.75),rgba(222,222,232,0)),radial-gradient(closest-side at 50% 50%,rgba(222,222,232,.5),rgba(222,222,232,0))'),
+ VIG=soft(576, 1024, 'background:radial-gradient(ellipse 75% 68% at 50% 47%,rgba(8,8,18,0) 55%,rgba(8,8,18,.40) 100%)'),
+ STARF=svg(1000, 1000, '<path d="M0 0h1v1h-1zM999 999h1v1h-1z" fill="#8899cc" opacity=".3"/>' + ''.join(f'<circle cx="{rs.uniform(8, 992):.0f}" cy="{rs.uniform(8, 992):.0f}" r="{rs.choice((1, 1.2, 1.4, 1.9, 2.6))}" fill="{rs.choice(("#fff", "#dfe6ff", "#ffeccb"))}" opacity="{rs.uniform(.5, 1):.2f}"/>' for _ in range(260))),
+ PG10=page('၁၀'), PG79=page('၁၉၇၉', 150), PG97=page('၁၉၉၇', 150), D1=face('<path d="M400 400V140" stroke="#3d4655" stroke-width="20" stroke-linecap="round"/><path d="M400 400V580" stroke="#9c3a32" stroke-width="30" stroke-linecap="round"/>'), CLK0=face(''),
+ SKTUBE=paperbg(520, 380, SKT), SKHOUSE=paperbg(440, 380, SKH), SKWIRE=paperbg(400, 360, SKW), QSAT=q3(g(210, 190, 1, SATD)), QPLANE=q3(plain(g(210, 180, .85, PLANE))), QNOZ=q3(g(200, 180, 1, NOZ)),
+ CLOUD_ENGINE=cloud('#c9a43c', plain(g(400, 300, 1.7, ENG))), D7=sheetp('<rect x="50" y="60" width="540" height="780" fill="#9c927f"/><path d="M50 600Q200 560 320 610T590 590V840H50Z" fill="#75573c"/>' + g(320, 560, 1, debris())), D8=sheetp(rocket(320, 500, .92, '#fffef8', '#2f5fa8', 9) + line(80, 220, 840, 10, '#9db4d6') + line(430, 560, 840, 10, '#9db4d6')),
+ CHART=svg(1000, 700, '<rect x="4" y="4" width="992" height="692" rx="8" fill="#24344f" stroke="#c9bd9c" stroke-width="8"/>' + ''.join(f'<path d="M{x} 20V680" stroke="#46597c" stroke-width="4"/>' for x in range(100, 1000, 100)) + ''.join(f'<path d="M20 {y}H980" stroke="#46597c" stroke-width="4"/>' for y in range(100, 700, 100)) + '<path d="M40 560Q500 420 960 560" fill="none" stroke="#7f95bd" stroke-width="8"/>'),
+ TICKGAP=svg(420, 380, '<circle cx="210" cy="190" r="170" fill="#dcecd6" stroke="#2b8a45" stroke-width="16"/><path d="M110 200L180 272" stroke="#2b8a45" stroke-width="40" stroke-linecap="round"/><path d="M210 240L318 118" stroke="#2b8a45" stroke-width="40" stroke-linecap="round"/>'),
+ NEWSQ=news('<text x="450" y="490" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="300" fill="#7b8794">?</text>'), PAPER=svg(700, 900, '<rect x="6" y="6" width="688" height="888" rx="10" fill="#f4eedd" stroke="#a99b7a" stroke-width="10"/>' + ''.join(line(80, x, 120 + 70 * i, 12, '#cfc5ad') for i, x in enumerate((620, 560, 600, 580, 610, 480, 600, 560, 420)))),
+ FORM=svg(700, 900, '<rect x="6" y="6" width="688" height="888" rx="10" fill="#f4eedd" stroke="#a99b7a" stroke-width="10"/>' + ''.join(line(80, x, 110 + 60 * i) for i, x in enumerate((620, 560, 600, 480))) + '<circle cx="350" cy="620" r="180" fill="none" stroke="#a8483e" stroke-width="16" stroke-dasharray="40 26"/>'),
+ D11=svg(660, 540, f'<path d="{AUS}" fill="#e6d3a6" stroke="#8a7a55" stroke-width="10" stroke-linejoin="round"/><ellipse cx="470" cy="515" rx="26" ry="16" fill="#e6d3a6" stroke="#8a7a55" stroke-width="8"/>'),
+ QCARD=paperbg(300, 340, '<text x="150" y="255" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="240" fill="#8a3b34">?</text>', '#f6f3ea', '#a99b7a'),
+ RING=soft(900, 900, 'box-sizing:border-box;border-radius:50%;border:22px solid rgba(255,226,170,.9);filter:blur(4px);margin:12px'), GLOW=soft(860, 860, 'background:radial-gradient(circle closest-side,rgba(255,222,160,.95),rgba(255,222,160,.4) 45%,rgba(255,222,160,0))'), GLOWR=soft(860, 860, 'background:radial-gradient(circle closest-side,rgba(255,170,70,.95),rgba(255,140,50,.5) 45%,rgba(255,140,50,0))'), GLOWB=soft(860, 860, 'background:radial-gradient(circle closest-side,rgba(210,225,255,1),rgba(140,170,255,.45) 40%,rgba(140,170,255,0))'),
+ CONE=f'<div style="padding:30px;filter:blur(12px)">{soft(500, 900, "background:linear-gradient(rgba(255,232,180,0),rgba(255,232,180,.22) 45%,rgba(255,232,180,.75));clip-path:polygon(0 0,100% 0,55% 100%,45% 100%)")}</div>', STREAK=soft(900, 24, 'background:linear-gradient(90deg,rgba(255,240,210,0),rgba(255,240,210,1));border-radius:12px'), LINE=soft(900, 12, 'background:#dfe8ff'),
+ MOON=soft(900, 300, 'background:radial-gradient(closest-side,rgba(200,215,255,.55),rgba(200,215,255,0))'))
+BTN = lambda bg, fg, icon, word, fs: f'<div style="display:flex;align-items:center;justify-content:center;gap:44px;width:960px;height:300px;box-sizing:border-box;background:{bg};color:{fg};border:14px solid #fff;border-radius:64px;box-shadow:0 0 0 8px #26313d;margin:12px;font:bold {fs}px Arial"><svg width="130" height="130" viewBox="0 0 130 130"><path d="{icon}" stroke="{fg}" stroke-width="26" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{word}</div>'
+T['FOLLOW'] = BTN('#2467d6', '#fff', 'M65 18V112M18 65H112', 'Follow', 170); T['FOLLOWED'] = BTN('#d9e6fb', '#1b4fa8', 'M16 70L50 104L114 28', 'Following', 150)
+T['YONE'] = '<div style="font:bold 170px Pyidaungsu;color:#fff6e0;background:#d62020;border:16px solid #fff6e0;border-radius:52px;padding:34px 90px 20px;line-height:1.75;white-space:nowrap">ယုံပါ ဘရို</div>'
+# ---- episode 3
+import pics6; T = {k: v for k, v in T.items() if k in set(CARDS) | {'MIST', 'VIG', 'STARF', 'GLOW', 'GLOWR', 'GLOWB', 'RING', 'CONE', 'LINE', 'MOON', 'PAPER', 'QCARD', 'FOLLOW', 'FOLLOWED', 'YONE', 'MAPMM', 'STREAK'}}; T.update(pics6.make(svg, tx, page, paperbg, S2, AUS, card))
+T = {k: v if not isinstance(v, str) else v for k, v in T.items()}
+if __name__ == '__main__':
+    if 'subs' not in sys.argv: make(T, D + '/pics', most=1024, cell=1200); sheet(D + '/pics', list(T), D + '/sheet_text.png', cols=10, w=210, h=230); print(len(T), 'pictures')
+    import story1 as S; sub = {f"SUB{n}_{k}": card('subt', ' '.join(f'<span style="white-space:nowrap">{w}</span>' for w in t.split())) for n in S.ROW for k, (_, _, t) in enumerate(S.parts(n))}
+    make(sub, D + '/pics', cell=600, per=8); tall = [(n, Image.open(f'{D}/pics/{n}.png').size) for n in sub]; print(len(sub), 'subtitles; more than two lines:', [x for x in tall if x[1][1] > 215], 'highest', max(x[1][1] for x in tall), 'widest', max(x[1][0] for x in tall))
+    for n in S.ROW: assert ''.join(t for *_, t in S.parts(n)).replace(' ', '') == ROWS[n].replace(' ', ''), ('subtitle text differs from the script', n)

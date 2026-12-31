@@ -1,0 +1,6 @@
+"""Joins rendered parts without quality loss where possible. blender -b --python join.py -- 540|1080 : parts/<width>_*.mp4 + mix.wav -> full_<width>.mp4 (one encode at high quality)"""
+import bpy, sys, os, glob, re; D = os.path.dirname(os.path.abspath(__file__)); w = int(sys.argv[-1]); sc = bpy.context.scene; P = sorted(glob.glob(f'{D}/parts/{w}_*.mp4')); se = sc.sequence_editor_create(); st = se.strips if hasattr(se, 'strips') else se.sequences; want = 0
+for p in P:
+    a, b = map(int, re.findall(r'_(\d+)_(\d+)\.mp4', p)[0]); assert a == want, ('missing part before', p, 'expected', want); s = st.new_movie('p', p, 1, a); assert s.frame_final_duration == b - a + 1, (p, s.frame_final_duration, b - a + 1); want = b + 1
+st.new_sound('mix', D + '/mix.wav', 2, 0); r = sc.render; r.fps = 30; sc.frame_start, sc.frame_end = 0, want - 1; r.resolution_x, r.resolution_y, r.resolution_percentage = w, w * 16 // 9, 100; r.use_sequencer = True; sc.view_settings.view_transform = 'Standard'
+im = r.image_settings; im.media_type = 'VIDEO'; im.file_format = 'FFMPEG'; g = r.ffmpeg; g.format = 'MPEG4'; g.codec = 'H264'; g.constant_rate_factor = 'PERC_LOSSLESS' if w == 1080 else 'HIGH'; g.gopsize = 30; g.audio_codec = 'AAC'; g.audio_bitrate = 192; r.filepath = f'{D}/full_{w}.mp4'; bpy.ops.render.render(animation=True); print('parts', len(P), 'frames', want, r.filepath)

@@ -13,5 +13,9 @@
 /kit/*
 !/kit/*.py
 !/kit/*.ps1
+!/kit/base/
+/kit/base/*
+!/kit/base/*.py
+!/kit/base/*.ps1
 _wrap*.py
 __pycache__/
