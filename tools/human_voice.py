@@ -1,6 +1,6 @@
 """Slower, more human reading of a 2-script.md table with the TEST voice (edge-tts).
 Usage: python human_voice.py <episode folder> <output name without extension>
-Each line gets its own speed and tone; jokes get a pause before and after."""
+Each line gets its own speed and tone; small pauses between them."""
 import asyncio, io, re, sys, random
 from pathlib import Path
 import numpy as np, soundfile as sf, edge_tts
@@ -11,9 +11,9 @@ for l in open(folder/"2-script.md", encoding="utf-8"):
     if re.match(r"\| \d", l):
         c = [x.strip() for x in l.split("|")]; rows.append((c[2], c[3].lower()))
 async def say(i, text, kind, gate):
-    joke = kind.startswith("joke")
-    rate = (-7 if joke else -2) + random.choice([-2, -1, 0, 1, 2])
-    pitch = random.choice([-5, -3, 2, 4]) if joke else random.choice([-2, 0, 2])
+    soft = False   # the videos are serious
+    rate = (-7 if soft else -2) + random.choice([-2, -1, 0, 1, 2])
+    pitch = random.choice([-5, -3, 2, 4]) if soft else random.choice([-2, 0, 2])
     async with gate:
         for t in range(4):
             try:
@@ -38,8 +38,7 @@ parts = asyncio.run(main())
 track, marks, pos = [], [], 0
 for i, (a, (t, k)) in enumerate(zip(parts, rows)):
     nxt = rows[i+1][1] if i+1 < len(rows) else ""
-    gap = 0.42 if nxt.startswith("joke") else 0.30      # small breath before a punchline
-    if k.startswith("joke"): gap = 0.62                  # time to laugh
+    gap = 0.30
     gap += random.uniform(-0.05, 0.05)
     marks.append((pos/SR, (pos+len(a))/SR, t))
     s = np.zeros(int(gap*SR), "float32"); track += [a, s]; pos += len(a)+len(s)

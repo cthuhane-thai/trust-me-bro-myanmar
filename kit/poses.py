@@ -97,7 +97,7 @@ def blend(a, b, k, k1=None):
     return o
 FACES = dict(rest={}, smile=dict(m_smile=1, brow_up=.3), laugh=dict(m_laugh=1, happy=1, brow_up=.5), O=dict(m_round=1, brow_up=1, wide=.8), frown=dict(m_frown=1, brow_angry=.9), sad=dict(m_frown=.8, brow_sad=1), flat=dict(half=.7), sly=dict(m_smile=.8, half=.8, brow_angry=.7), shut=dict(blink=1, m_frown=.4),
              calm=dict(blink=1, m_smile=.5), stern=dict(brow_angry=1.3, m_frown=.7, half=.2), proud=dict(m_smile=1, blink=1, brow_up=.8), think=dict(look_up=.7, look_left=.6, brow_up=.4), scared=dict(m_round=.9, wide=1.2, brow_sad=1), side_l=dict(look_left=1, half=.3), side_r=dict(look_right=1, half=.3),
-             # the tired, sarcastic detective
+             # the calm detective
              stare=dict(half=.62, m_frown=.3, still=1), side_eye_l=dict(look_left=1, half=.45, m_smirk=.5, still=1), side_eye_r=dict(look_right=1, half=.45, m_smirk=.5, still=1), eyebrow=dict(brow_one_l=1.25, half=.28, m_smirk=1, still=1), tired=dict(half=.95, brow_sad=.75, m_frown=.45, look_down=.3), really=dict(brow_one_r=1.2, half=.4, m_frown=.35, still=1), wink=dict(wink_l=1, m_smile=1, m_smirk=.4, brow_one_r=.8, still=1), smirk=dict(m_smirk=1.1, half=.45, brow_one_l=.5))
 def slow_blink(t, close=.30, shut=.22, open_=.42):   # a face that moves by itself
     k = ss(0, close, t) * (1 - ss(close + shut, close + shut + open_, t)); return dict(half=.62 * (1 - k), blink=k, m_frown=.3, still=1)

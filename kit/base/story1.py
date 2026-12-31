@@ -26,7 +26,7 @@ def begin(s):
     c = ROW[n]['text'].find(SPLIT[s]); assert c > 0, s; q = next((p for p in ROW[n]['points'][1:-1] if p[0] == c), None); return (q[1] + q[2]) / 2 if q else word(n, SPLIT[s]) - .08
 def span(s): i = names.index(s); return begin(s), (begin(names[i + 1]) if i + 1 < len(names) else end(LAST) + 2.4)
 
-def parts(n):   # sentences of a row: (from, to, text) for the subtitles, so a joke is never read before it is heard
+def parts(n):   # sentences of a row: (from, to, text) for the subtitles, so a line is never read before it is heard
     r = ROW[n]; X = r['text']; K = {p[0]: p for p in r['points'][1:-1]}; L = len(X); Q = r['points']
     def when(c): return next(t0 + (t1 - t0) * (c - a) / (b - a) for (a, _, t0), (b, t1, _) in zip(Q, Q[1:]) if a <= c <= b)
     P = [K.get(c) or (c, when(c), when(c)) for c in [m.end() for m in re.finditer('။\\s*', X)] if c < L]; e = [(0, r['start'], r['start'])] + P + [Q[-1]]

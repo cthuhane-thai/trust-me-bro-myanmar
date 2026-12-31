@@ -1,185 +1,153 @@
 ---
 name: funny-conspiracy-myanmar
-description: Makes a Funny Conspiracy Myanmar video, a sarcastic Burmese-voice explainer about a conspiracy theory, legend or mystery, with dark jokes and strong punchlines, shown with 3D stickmen, built in Blender and Unreal Engine 5.9 for Facebook. Leads a small AI team (researcher, writer, critic, director, builder). Use when the user asks for a conspiracy, mystery or legend explainer in Burmese, a new topic, script or voice test for this series, or to continue an episode in progress.
+description: Makes a serious Burmese-voice mystery explainer of about 1 minute for the Facebook page ယုံပါ ဘရို (project folder conspiracy-burmese), about a conspiracy, legend or unsolved mystery from Myanmar or the world, with strong hooks and 3D stickmen rendered in Blender. No jokes. Use when the user asks for a conspiracy, mystery or legend video in Burmese, a new topic or script for this series, to continue an episode in progress, or about the future plan with Ollama and PostgreSQL.
 argument-hint: "[topic, step to continue, or empty for ideas]"
 ---
-# Funny Conspiracy Myanmar
+# Funny Conspiracy Myanmar (page: ယုံပါ ဘရို)
 
 Request: $ARGUMENTS
 
-Lead the work and explain in simple English; the user is a beginner. The videos are in Burmese.
+"Funny" is only the old project name. **The videos are serious.** No jokes in the words, voice, pictures, sounds or post.
 
-**Folder:** `E:\claude idea folder\conspiracy-burmese`. One folder per episode, holding `1-facts.md`, `2-script.md`, `voice.txt`, `3-shots.md`, the voice and the final video.
+Explain to the user in short, simple English; they are a beginner. The videos are in Burmese only, for a Burmese audience.
 
-**Pipeline and status:** `PIPELINE.md` in that folder. Read it first, follow its steps and tick them there. If it differs from the step table below, the pipeline wins.
+**Folder:** `E:\claude idea folder\conspiracy-burmese`. Status, next episodes and the future plan: `PIPELINE.md` there.
 
-## SERIOUS STYLE, NO JOKES (user, 2026-12-29; wins over every joke, roast and funny-picture rule in this file)
-The user rejected the jokes twice and wants a serious explainer. Follow "STYLE CHANGE" at the end of PIPELINE.md, and tell every helper that jokes are not wanted.
+## Start here
+1. Read "Next videos" in `PIPELINE.md` and look in the episode folder to see which step is done.
+2. Continue at the first step in the table "Steps" that is not done. Never repeat a finished heavy job.
+3. Before any heavy job run `kit\cool.ps1 -Check`.
+4. Follow the rules below; they are all the user's own decisions.
 
-## HOOKS AND KIND (user, 2026-12-31; wins over older rules)
-The user says the serious videos do well on Facebook. All next videos are serious conspiracy and mystery stories from Myanmar and the world; never the funny kind, and no daily-life joke stories. Every video needs hooks for attention, never false ones:
-1. Opening hook in the first 3 seconds: the strangest true fact, in the first line, with a moving picture and a big word card.
+## How we work
+- Do all steps alone. The user checks only the finished video, not scripts, voices or pictures. Tell them when it is ready, and say honestly what could not be checked (Claude cannot hear the voice).
+- Ask before downloading, buying, signing in, creating accounts, posting or deleting. Never post for the user.
+- Other Claude sessions also use Blender and Unreal: wait for them, never close a program you did not start.
+
+## Style
+- Calm, serious documentary storyteller.
+- About 1 minute: 62 to 70 seconds, about 15 lines, always over 60 seconds.
+- Kinds: strange, rare conspiracy and mystery stories from Myanmar and the world.
+
+## Hooks (every video, never false)
+1. First 3 seconds: the strangest true fact in the first line, with a moving picture and a big word card.
 2. An open question by about second 8.
 3. A new question or turn about every 15 seconds.
 4. A question for the comments just before the Follow line.
-A hook that is only a belief must say so (လို့ ဆိုကြတယ်).
 
-## Save the workflow (user, 2026-12-31: "Yes, every time")
-After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, commit, and push to the private repository `cthuhane-thai/funny-conspiracy-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Check for private details before pushing and never make the repository public.
+How to make a strong hook:
+- Write three different ones and keep the one a stranger would stop for. Start in the middle of the strange thing; never with a date, a greeting or the background.
+- One picture in one short sentence: a thing, and what is impossible or missing about it.
+- Line 2 must make the question bigger, not explain it. Give the answer late.
+- Test: would it still be true if a careful viewer checked the source? If not, change it.
 
-## Laptop rules (user, 2026-12-31)
-1. Only one heavy job at a time: never the voice together with Unreal or Blender, also when another session runs it.
-2. A 2-minute cooling break after each render part and after the voice: `kit\cool.ps1 -Break`.
-3. Heat check: run `kit\cool.ps1` before every heavy job; it waits while the laptop is 85 C or more, the graphics card 80 C or more, or another heavy job runs. The voice tool also checks before each line. `-Check` only shows the state.
-4. Lower priority from the start (built into `kit\run.ps1` and `vox.py`).
-5. Join the film with light settings, and use smaller surface pictures except in close-ups.
-6. Long jobs (voice, 1080 render) at night, 22:00 to 06:00, with the charger in: `cool.ps1 -Long`. By day do scripts, scene code and small check pictures. Use `-Now` only when the user asks for it by day.
+## Grow the audience (user, 2026-12-31: serious works, 10K views in 2 days)
+- **Rare topics first:** stories most Burmese viewers have not heard, with a real unanswered question and good sources. Mix Myanmar and world stories. Check that the page has not told it.
+- End with a question that two people can answer differently. No "share this or else", no begging, no false promise.
+- First line of the post = the hook in other words. The sources go in the first comment.
+- When a story truly links to an older or next video, say so in the post.
+- Learn: ask the user now and then for the Facebook numbers (views, average watch time, shares, new followers) and make more of the kind that keeps people watching. Never promise a number of views.
 
-## Work alone (user, 2026-12-28; wins over every STOP, "ask the user" and "YOU approve" below and in `PIPELINE.md`)
-The user does not want to read or check scripts, voices or pictures: "create the video directly, I will only check on video". Do all steps yourself, check your own work with the critic, stills and measurements, and send only the finished video with its Burmese post text. Say honestly in one or two lines what could not be checked (for example how the voice sounds). Still ask before downloading, buying, signing in, creating accounts, posting or deleting.
+## Story order
+Hook, what happened, what people believe, the clues, what is really known, what nobody knows, comment question, Follow line, sign-off.
+- Follow line: ask to press the button on the page (ခလုတ်လေးကို နှိပ်ထားပါ) while a big Follow button shows. The voice never says ဖော်လို.
+- Sign-off, always the last line: "ငါ ပြောပြမယ်။ ယုံပါ ဘရို။" with the red sign.
 
-## What the user decided (2026-12-28)
-- Male Burmese AI voice. It must be free.
-- Mood: a clear explainer, like a friend explaining. Not dark, slow or ghostly.
-- Sarcasm and dark jokes, with many strong punchlines. The user liked the punchlines in `voice-test\opening-funny2.txt` and asked for even more; `opening-funny3.txt` is the next version, not yet rated.
-- 3D stickman explainer style, made with Blender and Unreal Engine 5.9, with Fab props if needed. Claude chooses the Fab props from the script. **Only assets that need no credit:** Fab Standard License, never CC-BY, and none marked No AI. If nothing fits, build it in Blender.
-- An AI team with one leader (below).
-- **Goal: 4 videos a day, 2 Burmese stories and 2 global stories, all spoken in Burmese.** Reach it step by step; see the daily plan in `PIPELINE.md`.
+## Facts and limits
+- Every claim has a source link in `1-facts.md`. Leave out what cannot be checked.
+- Keep fact and belief apart. A belief is told as a belief (လို့ ဆိုကြတယ်, တဲ့). Never present a false theory as true, and never accuse a named person of something unproven.
+- Show religion, sacred objects, kings, ethnic groups and victims with respect. No living private people, no health or election theories, nothing that blames a country or group today.
+- Natural spoken Burmese in Myanmar Unicode, numbers written as words, short sentences. It must not sound translated.
 
-## The team
-**If you are one of the helpers below, skip this section and do only your own job.** Otherwise you are the leader: the user talks only to you.
-
-| Order | Helper | Makes |
-|---|---|---|
-| 1 | conspiracy-researcher | `1-facts.md` with source links |
-| 2 | conspiracy-writer | `2-script.md` and `voice.txt` |
-| 3 | conspiracy-critic | PASS or FAIL for the script |
-| 4 | You, the leader | the voice. **STOP: the user listens and says yes** |
-| 5 | conspiracy-director | `3-shots.md` and the asset list |
-| 6 | conspiracy-builder | models, scenes, test video, final video |
-| 7 | conspiracy-critic (a new one) | PASS or FAIL for the still pictures |
-| 8 | You, the leader | last check, Burmese post text, delivery to the user |
-
-- Run them one after another, because each needs the last one's work. Never run two builders.
-- Save tokens: give file paths, not pasted text; ask for short reports; do small fixes, single questions and voice tests yourself without a helper.
-- Critic says FAIL: send the fixes back to the writer or builder once, then use a new critic. After two failed rounds, tell the user honestly what is weak.
-- A report is not proof. Open the file, picture or video yourself before you tick a step or tell the user it is done.
-- Helpers never talk to the user, download, sign in, post or delete. You ask the user when that is needed.
-
-## Story
-**About 1 minute (user, 2026-12-29: "short it to 1mins"): 62 to 70 seconds, about 15 lines. This replaces the older 3 to 4 minutes.** Hook, facts, clue, answer, what is not known, follow line, sign-off. No padding. If the true facts run out, make it shorter.
-1. **Hook (3 seconds):** the strange fact, then a joke at once.
-2. **What happened:** short steps in order.
-3. **What people believe:** the theory, told as a belief ("လို့ ဆိုကြတယ်").
-4. **What we really know:** the evidence, and what nobody knows.
-5. **Last punchline:** brings back the running joke from the start.
-
-## Jokes
-- A punchline about every 6 to 8 seconds: fact, short pause, twist. Keep the punchline in its own short sentence and end on the funny word.
-- One running joke per episode, used at least three times, biggest at the end. In the bell episode it is Mom: "Did you look properly?"
-- **Roast** (user, 2026-12-28): the writer knows world and Burmese conspiracies and roasts greedy people of long ago, bad plans, silly logic and the theory itself, at least 3 times per script. Tease believers warmly, never call viewers stupid.
-- Compare huge things with everyday Myanmar life: Mom, lost phones, bosses, salary, meetings.
-- Say dark things in a calm, polite voice. The joke is on greed, bad plans and people in power long ago.
-- Write jokes in Burmese from the start; do not translate English jokes word for word.
-- New jokes in each episode. Do not reuse the bell jokes.
-- Never joke about Buddhism or any religion, sacred objects, ethnic groups, recent disasters or real victims. Laugh at the thief, not at the pagoda.
-
-## Facts
-- Check every fact with a source and write the link in `1-facts.md`. Leave out what cannot be checked.
-- Keep three things clearly apart: fact, belief, joke. Invented scenes must be obviously jokes.
-- Never present a false theory as true. No health or election theories, and no accusations against living people or groups.
+## Look
+- 3D stickmen: round head, thin limbs, one colour and one prop or hat each; eyes, brows and a small mouth. Never skin colour or ethnic features.
+- Darker mood, soft light, slow camera, clear maps and diagrams. No gags or silly faces.
+- Vertical 1080 x 1920, 30 frames a second, rendered in **Blender**. Unreal is not needed.
+- Cards: green = fact, yellow = belief, white = question. Card words are copied exactly from the script.
+- Burmese subtitles in every video, at most two lines. All Burmese text is made as pictures with the Pyidaungsu font.
+- Small round page logo (`logo\logo round small.png`) in the UPPER RIGHT for the whole film; it hides at the red sign.
+- Fab or other assets only if no credit is needed (Fab Standard License, never CC-BY, not marked No AI).
 
 ## Voice
-- **For tests only:** Microsoft Thiha through the free `edge-tts`. The user accepted sending the test text to it.
-  `python -m edge_tts --voice my-MM-ThihaNeural --rate=+8% -f text.txt --write-media test.mp3 --write-subtitles test.srt`
-- **For the final video: not decided.** Rights for monetized videos are unclear with free Microsoft voices, so do not use Thiha in a final video until this is settled.
-  - VoxCPM2 (`openbmb/VoxCPM2`, Apache-2.0, supports Burmese) is free and allowed. The user approved the download on 2026-12-28; it goes to `E:\VoxCPM2` and is run on the processor. Not tested yet. It wants about 8 GB of graphics memory and this laptop has 4 GB.
-  - The user's own recorded voice is the other free choice.
-- **Speaking style (user, 2026-12-28):** natural human speed, a little slower than the first tests, and less robotic. `tools\human_voice.py <episode folder> <output name>` does this for the test voice: each line gets its own speed and tone, with pauses around jokes. At this speed about 14 Burmese characters make 1 second: 2,600 to 2,900 characters give 3 to 3.5 minutes.
-- **Tone (user, 2026-12-28): "voice is good", and it should be a bit flirty and funny.** Like a charming friend who teases the viewer: a smile in the voice, light teasing, a slower and softer line now and then, then the punchline dead serious. Playful only, never sexual, and never flirty in lines about the pagoda, death or victims.
-  - VoxCPM2: ask for it in the voice description (young Burmese man, warm, playful, slightly flirty, teasing, amused, natural speed).
-  - Writer: 2 or 3 short teasing lines to the viewer per script, for men and women alike.
-- Claude cannot hear audio. Say so, and ask the user to check pronunciation, names and years.
+Voice C (`E:\VoxCPM2\voice\host_C.wav`), calm and serious, for all videos; free. Run from the project folder at night:
+- Set `CALM=1`, `HF_HOME=E:\VoxCPM2\hf`, `TMP` and `TEMP=E:\VoxCPM2\tmp`, `PYTHONIOENCODING=utf-8`, then `E:\VoxCPM2\env\Scripts\python.exe tools\act_voice.py "<episode>" "final voice"`. About 1 hour or more; needs 12 GB of free memory; finished lines are skipped on a restart.
+- The Thiha voice (`tools\human_voice.py`) is only a timing guide. Never use it in a finished video.
 
-## Look (idea approved by the user 2026-12-28; still picture not approved yet)
-**3D stickman explainer** on "The Mystery Table" (details in `PIPELINE.md`):
-- **Stickmen:** round head, thin tube body and limbs, simple hands and feet, one plain colour. Faces are only eyes, brows and a small mouth that changes shape; no lip sync.
-- **Who is who:** colour and one prop, for example De Brito with a hat, workers with helmets, Mom with a slipper, the detective with a magnifying glass. Never use skin colour or ethnic features to mark a person.
-- **One rig for everyone:** build and animate one stickman in Blender, then reuse it with other colours and props.
-- **Movement:** big clear poses, fast moves, a still moment on the punchline. Dark moments stay cartoon: no blood or injuries.
-- **Scene:** clean, bright background, soft light, few props, clear map, arrows, labels and size comparisons. Recolour Fab props to match.
-- Vertical 1080 x 1920. In the first episode show one still picture for approval, then keep that look.
-
-- **Burmese text:** Myanmar letters can break in Unreal. Make titles, labels and subtitles as transparent pictures with the Pyidaungsu font and correct shaping, then check them by eye.
-- **Subtitles:** Burmese, timed to the voice, in every video.
-- **Page logo (user, 2026-12-30):** every new video carries the small round page logo (`logo/logo round small.png`) for the whole film, in the UPPER RIGHT corner (user, 2026-12-30), clear of subtitles and cards. It replaces the text watermark.
+## Laptop rules (Ryzen 7 6800HS, RTX 2050 4 GB, 31 GB)
+1. Only one heavy job at a time: never the voice together with Blender or Unreal, also when another session runs it.
+2. A 2-minute cooling break after each render part and after the voice: `kit\cool.ps1 -Break`.
+3. `kit\cool.ps1` before every heavy job; it waits while the laptop is 85 C or more, the graphics card 80 C or more, or another heavy job runs. `-Check` only shows the state.
+4. Lower priority from the start (built into `run.ps1` and `vox.py`).
+5. Light settings when joining the film; smaller surface pictures except in close-ups.
+6. Voice and final render at night, 22:00 to 06:00, with the charger in: `cool.ps1 -Long`. By day: scripts, scene code, small check pictures. `-Now` only when the user asks for it by day.
 
 ## Steps
 | Step | Do | Check |
 |---|---|---|
-| 1. Topic | Use the user's topic, or offer 3 and recommend one | Fits the fact rules |
-| 2. Facts | Find sources, write them down | Every claim has a link |
-| 3. Script | Burmese script with punchlines | 62 to 70 seconds, about 15 lines; fact rules pass |
-| 4. Voice test | Record, send the audio, list the jokes in simple English | **STOP: the user listens and says yes** |
-| 5. Final voice | Free voice with clear rights | Length and loudness |
-| 6. Scenes | Models in Blender, scenes in Unreal | Check stills yourself; first episode: **STOP: the user approves the look** |
-| 7. Cameras, sound | Shots, subtitles, music, effects; leave room for the punchlines | Small test video |
-| 8. Final | Render the MP4 | Length, loudness, subtitles, spelling |
-| 9. Post | Burmese caption, cover text, first comment | The user posts it; never post for them |
+| 1. Topic | The user's topic, or the next one in `PIPELINE.md` | Rare, fits the limits |
+| 2. Facts | `1-facts.md` with links, beliefs, unknowns, do-not-use list | Every claim has a link |
+| 3. Script | `2-script.md`, `lines.json`, `voice.txt` | Hooks, facts, 62 to 70 s; critic once |
+| 4. Shots | `3-shots.md`: `| S01 | row; picture |`; S44 = Follow, S45 = sign-off | Every line has a picture |
+| 5. Scene code | Copy `kit\base\` to `<episode>\build2\`, make empty `pics\` and `parts\`, write the new parts (below) | Code check passes |
+| 6. Timing guide | `python tools\human_voice.py "<episode>" "guide voice - Thiha"`, then in build2 `python times.py .. "guide voice - Thiha"` and `python cards1.py` | Length; subtitles at most two lines |
+| 7. Check pictures | `queue.ps1 "sheet:S01-S08"` and so on; look at every scene | Hands, faces, cards, text, nothing hidden |
+| 8. Voice (night) | Voice C, then a 2-minute break | Every line passed, length |
+| 9. Rebuild | `rebuild.ps1 -Voice "final voice"`, `python check_mix.py`, sheets again | Loudness, timing |
+| 10. Test film | `render_parts.ps1 -Width 540` | Sync, dark or frozen pictures |
+| 11. Final (night) | `render_parts.ps1 -Width 1080` | Length, loudness, sync, text, logo |
+| 12. Deliver | `READY TO POST\<episode>\`: video, `facebook post.txt`, `first comment.txt` with sources | Tell the user it is ready |
+| 13. After "I accept it" | Show the used files and sizes, get a yes, delete them; push the workflow | Final video still opens |
 
-After the voice is approved, do the remaining steps without asking, except where the table says STOP. Always ask before downloading, buying, creating accounts, posting or deleting.
+New code in each film: `shots_e.py` (scenes), a pictures file called from `cards1.py` with new `CARDS`, new models at the end of `props1.py`, `SPLIT` in `story1.py`, `ITEMS` (evidence board) in `shotkit.py`, chapters in `act1.py`.
 
-## Unreal
-- Editor: `C:\Users\thaic\Epic Games\UE_5.9`.
-- Use a new, separate project: `E:\FunnyConspiracy59`. Not created yet; create it at step 6 of the first episode. C: is nearly full, so keep renders on E: too.
-- Never open a 5.8 project in 5.9. Never touch TwinComet, WhatIf, WildNest or YangonCartoonHouse; copy scripts from them and adapt the copies.
-- Best 5.9 example: `C:\Users\thaic\Documents\Unreal Projects\YangonCartoonHouse\Tools`.
-- Before sending anything to an open editor, confirm it is the FunnyConspiracy59 project. Other Claude sessions also use Unreal: wait for their editor to close, never close it.
-- The graphics card has 4 GB: Lumen and virtual shadows off, one editor at a time, close your own when finished. Follow "Render rules for this laptop" in PIPELINE.md.
-- Check free disk space before creating the project and before rendering.
-- Loudness: use `C:\Users\thaic\Documents\Unreal Projects\WhatIf\Tools\check_audio.ps1` on the MP4; aim for a peak of 85 to 90%.
+Clean-up keeps: finished videos and posts, facts, script, shot list, small scene code files, `kit`, `tools`, `logo`, `E:\VoxCPM2`. Never delete `kit\base\`; copy better general code back into it after an accepted video.
 
-## After approval
-Show the used files and their size, get a yes, then delete them. Keep the final video, the script and the reusable Unreal scenes.
+**Final film check (step 11), all must be true:**
+- [ ] 1080 x 1920, over 60 seconds, voice from the first second to the sign-off
+- [ ] Loudness peak 85 to 90%, music and effects never cover a word
+- [ ] Subtitles match the voice in time and words, at most two lines, nothing cut off
+- [ ] No black, frozen or empty pictures; no hand, card or person hidden by mistake
+- [ ] Logo upper right, Follow button, red sign at the end
+- [ ] Facts and beliefs shown as in `1-facts.md`
 
-## Episodes
-1. **The lost Dhammazedi Bell:** facts checked, script approved 2026-12-28; final voice next.
+**Post format (step 12):** `facebook post.txt` = the hook in other words, 2 or 3 short serious lines, the comment question, 3 to 5 hashtags. `first comment.txt` = the source links, and what is fact and what is belief. All Burmese, no jokes.
 
-## Funny pictures rule (user asked 2026-12-28)
-The cartoonist and animator (the director and the builder) must be as sarcastic and funny as the writer, always starting from the script.
-- Read the whole script first, and know why each joke is funny before drawing or animating it.
-- Every joke row gets its own visual joke that adds something. Do not just show what the voice says.
-- The silent detective reacts like a tired, sarcastic person: slow blink, side-eye, long stare at the camera, a small shrug.
-- Timing: set-up, a short stillness, the funny picture on the punchline word, then hold it about half a second.
-- Use contrast (a serious pose with a silly thing), background jokes, and running jokes that grow each time.
-- The same limits as the script: no picture jokes on religion, sacred objects, ethnic groups, real victims or living private people.
-- Check: with the sound off, the scene should still make someone smile.
+## Mistakes we already made (do not repeat)
+- A person faces the camera, so their RIGHT hand is at minus x. Mixing it up crosses the arms.
+- Big sparkles, coins or cards over a face or a tower: check every sheet for things in front of the subject.
+- Outdoor scenes in STORM light look dead when they need detail; use DUSK or DAY and add windows or trees.
+- Date cards go beside a tall building, not on top of it.
+- A picture that comes after the word that explains it is too late; start the movement a little earlier.
+- Scene code was once lost in a clean-up. It is now in `kit\base\` and in git.
 
-**Decision 2026-12-28 (newest, wins over older Unreal lines):** the user chose Blender for the final render of the stickman videos. No Unreal project is needed for them. Unreal 5.9 only if a later video needs big realistic scenes.
+## The team
+**If you are one of the helpers, skip this section and do only your own job.** Otherwise you are the leader, and the user talks only to you.
 
-**Ready to post (user asked 2026-12-28):** every finished video goes to `E:\claude idea folder\conspiracy-burmese\READY TO POST\<episode>\` together with `facebook post.txt` and `first comment.txt` (sources). Only finished, checked videos go there. Never post for the user.
+| Order | Member | Job | Gives | Must not |
+|---|---|---|---|---|
+| 0 | **Leader** (you) | Chooses the topic with the user's wishes, runs all steps, voice, last check, delivery | Finished video and post | Say "ready" without opening the film |
+| 1 | **conspiracy-researcher** (Sonnet) | Finds rare stories, facts, beliefs, unknowns; marks the 3 strangest true facts | `1-facts.md` with links | Pick the exciting version silently |
+| 2 | **conspiracy-writer** (Opus) | Writes three opening hooks, keeps the best true one, then the script | `2-script.md`, `lines.json`, `voice.txt` | Joke, or use a claim without a source |
+| 3 | **conspiracy-burmese-editor** (Sonnet) | Makes doubtful lines sound like real spoken Burmese | Corrected script | Change a fact or a belief |
+| 4 | **conspiracy-critic** (Sonnet) | Judges as a scrolling viewer: hooks, facts, fairness, spelling | PASS or FAIL, at most 5 fixes | Edit files |
+| 5 | **conspiracy-director** (Sonnet) | Picture, camera and sound for every line; first picture moves | `3-shots.md` | Use gags; show a belief as proof |
+| 6 | **conspiracy-builder** (Opus, low effort) | Models, scenes, subtitles, sound, render in Blender | Check pictures, test film, final film | Break the laptop rules |
 
-**Voice decision 2026-12-28:** VoxCPM2 works in Burmese (words matched the Thiha guide in 6 of 6 test lines, similar speed). Use `tools/vox_voice.py` with the fixed host voice `E:\VoxCPM2\voice\host.wav` for ALL episodes, so the host always sounds the same. First make the Thiha guide with `human_voice.py` (only for checking). Claude cannot hear it; the user hears it first in the finished video.
+- The full files are `conspiracy-*` in the agents folder. Each helper reads this skill first.
+- One after another, never two builders. FAIL goes back once for repair; after a second FAIL tell the user honestly what is weak.
+- **To save tokens the leader normally does jobs 1 to 6 alone**, using each member's rules above, and calls at most one real helper per video: the critic, once, on the script. Use the others when the user asks or a job is really hard.
+- A report is not proof: open the file or picture yourself. Helpers never talk to the user, download, sign in, post or delete.
 
-**Clean-up (user, 2026-12-28):** after EVERY finished video, remove the files it no longer needs, to save storage. Do it after the user has watched the video and is happy: show the list and size in a short message, get a yes, then delete. Remove: render parts, test films, frame sheets, voice line files, test voices. Keep: the final video and posts in READY TO POST, script, facts, shot list, the shared `kit`, the host voice, tools and `E:\VoxCPM2` (needed for the next videos).
-
-**Newest joke rule:** follow "Joke rule 2" in PIPELINE.md (strong roast, hit chains, acted voice). Every script goes through the agent conspiracy-burmese-comedian before the voice ("Burmese first rule" in PIPELINE.md).
-
-## Save tokens (owner, 2026-12-30; wins over any rule asking for more checks or longer reports)
-- Read only the files and lines the task names. Search first; never open whole big files, logs or old episodes.
+## Save tokens
+- Read only the files and lines you need; search first. Print only needed lines, never full logs.
 - Do the task once and well. No repeated polishing, no second review unless a real mistake was fixed.
-- Pictures: one small sheet per check, only of scenes that changed.
-- Print only the lines you need. Never print progress bars or full logs.
-- Report in at most 10 short lines: result, problems, file paths. Do not repeat the script or the files.
+- One small picture sheet per check, only of scenes that changed.
 - Facts, safety and the final film check are never skipped.
-- Main session: work alone. For a normal 1 minute video use at most one agent, the critic, once on the script. Copy the build folder of the last finished episode and change only what is new.
 
-## Scene code for a new episode (saved 2026-12-31)
+## Save the workflow (user: "Yes, every time")
+After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, check for private details, commit, and push to the PRIVATE repository `cthuhane-thai/funny-conspiracy-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Never make it public.
 
-`kit/base/` holds the working scene code of the newest finished film. Never delete it. For a new episode:
-1. Copy `kit/base/` to `<episode>/build2/`; make empty `pics/` and `parts/`.
-2. Write `lines.json`, `voice.txt`, `2-script.md` and `3-shots.md` (`| S01 | row; picture |`; S44 = Follow, S45 = sign-off).
-3. New for each film: `shots_e.py` (scenes), a pictures file called from `cards1.py` with new `CARDS`, new models at the end of `props1.py`, `SPLIT` in `story1.py`, `ITEMS` (evidence board) in `shotkit.py`, chapters in `act1.py`.
-4. Timing guide, `python times.py .. "guide voice - Thiha"`, `python cards1.py`, then `queue.ps1 "sheet:S01-S08"` for small check pictures.
-5. At night: voice, 2-minute break, `rebuild.ps1 -Voice "final voice"`, `python check_mix.py`, sheets, `render_parts.ps1 -Width 540`, then `-Width 1080`.
-6. After the video is accepted, copy better general code back to `kit/base/` and push.
+When a rule changes, rewrite the old rule. Never leave the old one in the file with a "wins over" note.
+
+## Future plan: Ollama and PostgreSQL
+Planned, not built. The steps are in `PIPELINE.md`, "Future pipeline". Until a step is ticked there, do not depend on either one.
