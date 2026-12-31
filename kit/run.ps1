@@ -5,6 +5,7 @@ $wrap = "$PSScriptRoot\_wrap$Tag.py"
 $s = (Resolve-Path $Script).Path.Replace('\', '/')
 Set-Content $wrap -Encoding utf8 -Value @"
 import sys, traceback, runpy, os
+import ctypes; k = ctypes.windll.kernel32; k.GetCurrentProcess.restype = ctypes.c_void_p; k.SetPriorityClass(ctypes.c_void_p(k.GetCurrentProcess()), 0x4000)   # lower priority from the start
 f = open(r'$log', 'w', encoding='utf-8', buffering=1)
 sys.stdout = sys.stderr = f
 try:

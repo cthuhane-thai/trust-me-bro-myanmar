@@ -12,10 +12,20 @@ G,_=librosa.load(ep/"guide voice - Thiha.mp3",sr=16000)
 def mf(w):
     x=librosa.feature.mfcc(y=librosa.effects.trim(w,top_db=35)[0],sr=16000,n_mfcc=20,hop_length=320)[1:]; return (x-x.mean(1,keepdims=True))/(x.std(1,keepdims=True)+1e-6)
 def cost(a,b): D,p=librosa.sequence.dtw(a,b,metric="cosine"); return float(D[-1,-1]/len(p))
+def heat():
+    import subprocess
+    try: return float(subprocess.run([os.environ.get('SystemRoot',r'C:\Windows')+r'\System32\WindowsPowerShell\v1.0\powershell.exe','-NoProfile','-Command','((Get-CimInstance Win32_PerfRawData_Counters_ThermalZoneInformation).HighPrecisionTemperature|Measure-Object -Maximum).Maximum/10-273.15'],capture_output=True,text=True,timeout=60).stdout)
+    except Exception: return None
+def cool():   # heat check before each line: 90 C or more waits until it is under 80, 15 minutes at most
+    import time; h=heat()
+    if h is None or h<90: return
+    print('\nHOT',round(h),'waiting',flush=True); e=time.time()+900
+    while time.time()<e and (heat() or 0)>=80: time.sleep(20)
 m=None; tr=[]; marks=[]; pos=0; bad=[]
 for i,(k,st,gap,vol,t) in enumerate(R):
     f=W/f"{i+1:02d}.wav"; j=W/f"{i+1:02d}.json"; d=json.loads(j.read_text(encoding="utf-8")) if j.exists() and f.exists() else None
     if not d or d["text"]!=t or d["note"]!=st:
+        cool()
         if m is None: m=vox.load()
         ref=mf(G[int(T[i][0]*16000):int(T[i][1]*16000)]); takes=[]
         for n in range(4):

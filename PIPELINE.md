@@ -191,3 +191,4 @@ Owner about the finished Episode 2: the jokes are useless; "let do this conspira
 - This folder is a git repository for the workflow only. After each accepted video or rule change: copy the skill and the six conspiracy agents into `claude/`, then commit.
 - `tools/vox.py` is a copy; the working one is `E:\VoxCPM2\vox.py`.
 - The scene code of episodes 1 to 7 (`build2`: shotkit, props1, cards1, light, story1, shots, sound2, rebuild, queue, render_parts) was deleted with the episode folders. Rebuild it for episode 08, put the shared parts in `kit/` and commit them.
+- Laptop rules (heat, breaks, one heavy job, night): see the skill. `render_parts.ps1` must call `kit\cool.ps1 -Break -Long` after each part when it is rebuilt.

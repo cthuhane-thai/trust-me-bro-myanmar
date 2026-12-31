@@ -27,6 +27,14 @@ A hook that is only a belief must say so (လို့ ဆိုကြတယ်)
 ## Save the workflow (user, 2026-12-31: "Yes, every time")
 After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, commit, and push to the private repository `cthuhane-thai/funny-conspiracy-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Check for private details before pushing and never make the repository public.
 
+## Laptop rules (user, 2026-12-31)
+1. Only one heavy job at a time: never the voice together with Unreal or Blender, also when another session runs it.
+2. A 2-minute cooling break after each render part and after the voice: `kit\cool.ps1 -Break`.
+3. Heat check: run `kit\cool.ps1` before every heavy job; it waits while the laptop is 85 C or more, the graphics card 80 C or more, or another heavy job runs. The voice tool also checks before each line. `-Check` only shows the state.
+4. Lower priority from the start (built into `kit\run.ps1` and `vox.py`).
+5. Join the film with light settings, and use smaller surface pictures except in close-ups.
+6. Long jobs (voice, 1080 render) at night, 22:00 to 06:00, with the charger in: `cool.ps1 -Long`. By day do scripts, scene code and small check pictures. Use `-Now` only when the user asks for it by day.
+
 ## Work alone (user, 2026-12-28; wins over every STOP, "ask the user" and "YOU approve" below and in `PIPELINE.md`)
 The user does not want to read or check scripts, voices or pictures: "create the video directly, I will only check on video". Do all steps yourself, check your own work with the critic, stills and measurements, and send only the finished video with its Burmese post text. Say honestly in one or two lines what could not be checked (for example how the voice sounds). Still ask before downloading, buying, signing in, creating accounts, posting or deleting.
 
