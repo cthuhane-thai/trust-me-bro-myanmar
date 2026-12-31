@@ -24,6 +24,9 @@ The user says the serious videos do well on Facebook. All next videos are seriou
 4. A question for the comments just before the Follow line.
 A hook that is only a belief must say so (လို့ ဆိုကြတယ်).
 
+## Save the workflow (user, 2026-12-31: "Yes, every time")
+After each accepted video and each rule change: copy this skill to `claude/skill` and the `conspiracy-*` agents to `claude/agents`, commit, and push to the private repository `cthuhane-thai/funny-conspiracy-myanmar` without asking. Workflow files only: no videos, voices, pictures or episode folders. Check for private details before pushing and never make the repository public.
+
 ## Work alone (user, 2026-12-28; wins over every STOP, "ask the user" and "YOU approve" below and in `PIPELINE.md`)
 The user does not want to read or check scripts, voices or pictures: "create the video directly, I will only check on video". Do all steps yourself, check your own work with the critic, stills and measurements, and send only the finished video with its Burmese post text. Say honestly in one or two lines what could not be checked (for example how the voice sounds). Still ask before downloading, buying, signing in, creating accounts, posting or deleting.
 
