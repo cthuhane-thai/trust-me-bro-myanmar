@@ -1,0 +1,17 @@
+# Only the workflow is kept: steps, skill, AI team, tools.
+# No videos, voices, pictures or episode folders.
+/*
+!/.gitignore
+!/.gitattributes
+!/PIPELINE.md
+!/claude/
+!/tools/
+!/kit/
+/tools/*
+!/tools/*.py
+!/tools/*.ps1
+/kit/*
+!/kit/*.py
+!/kit/*.ps1
+_wrap*.py
+__pycache__/
