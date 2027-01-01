@@ -9,8 +9,8 @@ Metal From The Sky, Ghost Ship, Meat Rain, City That Does Not Exist, Emu War. Th
 | Episode | Kind | Status |
 |---|---|---|
 | 08 Nga Mauk Ruby | Myanmar | finished and accepted 2027-01-01 |
-| 09 Buried Spitfires | Myanmar | finished 2027-01-01, waiting for the user to accept it |
-| 17 Man From No Country | World, rare | next: script ready, checked by the critic |
+| 09 Buried Spitfires | Myanmar | finished and accepted 2027-01-01 |
+| 17 Man From No Country | World, rare | in progress: voice recording |
 | 14 Dinosaur Tail in Amber | Myanmar, rare | script ready, checked by the critic |
 | 18 Village That Fell Asleep | World, rare | script ready, checked by the critic |
 | 16 Sea Children of Myeik | Myanmar, rare | script ready, checked by the critic |
