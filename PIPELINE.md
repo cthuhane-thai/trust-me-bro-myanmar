@@ -5,7 +5,7 @@ Rewritten 2026-12-31. How a video is made (style, hooks, voice, look, laptop rul
 ## Finished videos (in READY TO POST)
 Metal From The Sky, Ghost Ship, Meat Rain, City That Does Not Exist, Emu War. The user posts them and says the serious ones do well on Facebook.
 
-## Next videos, in this order (strongest facts first, 2027-01-01)
+## Next videos, in this order (approved by the user, 2027-01-01)
 | Episode | Kind | Status |
 |---|---|---|
 | 08 Nga Mauk Ruby | Myanmar | finished and accepted 2027-01-01 |
