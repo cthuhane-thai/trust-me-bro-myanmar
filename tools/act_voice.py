@@ -16,9 +16,9 @@ def heat():
     import subprocess
     try: return float(subprocess.run([os.environ.get('SystemRoot',r'C:\Windows')+r'\System32\WindowsPowerShell\v1.0\powershell.exe','-NoProfile','-Command','((Get-CimInstance Win32_PerfRawData_Counters_ThermalZoneInformation).HighPrecisionTemperature|Measure-Object -Maximum).Maximum/10-273.15'],capture_output=True,text=True,timeout=60).stdout)
     except Exception: return None
-def cool():   # heat check before each line: 90 C or more waits until it is under 80, 15 minutes at most
+def cool():   # heat check before each line: 85 C or more waits until it is under 80, 15 minutes at most
     import time; h=heat()
-    if h is None or h<90: return
+    if h is None or h<85: return
     print('\nHOT',round(h),'waiting',flush=True); e=time.time()+900
     while time.time()<e and (heat() or 0)>=80: time.sleep(20)
 m=None; tr=[]; marks=[]; pos=0; bad=[]
