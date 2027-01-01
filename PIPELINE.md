@@ -9,7 +9,7 @@ Metal From The Sky, Ghost Ship, Meat Rain, City That Does Not Exist, Emu War. Th
 | Episode | Kind | Status |
 |---|---|---|
 | 08 Nga Mauk Ruby | Myanmar | finished and accepted 2027-01-01 |
-| 09 Buried Spitfires | Myanmar | script ready |
+| 09 Buried Spitfires | Myanmar | scenes checked; voice and test film at night |
 | 10 Hacked TV 1987 | World | script ready |
 | 11 Wow Signal | World | script ready |
 | 12 Lake of No Return | Myanmar, rare | script draft: open the sources, critic |
