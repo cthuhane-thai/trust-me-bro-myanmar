@@ -262,3 +262,43 @@ def Lectern(t): t.box((0, 0, .02), (.40, .30, .04), '573b22', .01); t.box((0, 0,
 def Stone(t):   # big boulder, about .95 wide, .75 high, with a plain plate (no letters)
     t.ball((0, 0, .32), (.46, .30, .36), '8f8d88', seg=26, rings=16); r = random.Random(12); [t.ball((.30 * math.cos(a), .10 * math.sin(a) + .02, .30 + .20 * math.sin(a * 1.7)), (r.uniform(.18, .24), r.uniform(.20, .25), r.uniform(.17, .23)), ('8f8d88', '85837e', '999690')[i % 3], seg=18, rings=12) for i, a in enumerate([math.tau * k / 7 for k in range(7)])]
     t.box((0, -.315, .36), (.40, .03, .20), '6b5a3c', .01); [t.box((0, -.333, .41 - .05 * i), (.30 - .07 * (i == 2), .008, .014), 'd9c48a', .002) for i in range(3)]
+
+# ---- the ruby film
+@prop
+def Ruby(t):   # cut stone, 10 cm wide, flat top looks to +Z
+    p = [(.002, -.052), (.026, -.026), (.050, 0), (.050, .007), (.034, .030)]; t.lathe(p[:3], '8e0f22', seg=12, sy=.84, flat=True); t.lathe(p[2:], 'c4182f', seg=12, sy=.84, flat=True); t.lathe([(.034, .030), (.002, .0301)], 'e8455a', seg=12, sy=.84, flat=True)
+@prop
+def RubyBit(t): t.lathe([(.002, -.03), (.024, 0), (.016, .016), (.001, .016)], 'c4182f', seg=6, sy=.8, flat=True)
+@prop
+def Cushion(t):   # 44 x 36, soft top at z=.10
+    t.ball((0, 0, .055), (.22, .18, .055), 'e9dcc0', seg=28, rings=12); [t.ball((sx * .185, sy * .145, .05), (.028, .028, .028), 'd0a23a', seg=12, rings=8) for sx in (-1, 1) for sy in (-1, 1)]
+@prop
+def GoldStand(t): t.lathe([(.26, 0), (.26, .03), (.15, .06), (.07, .12), (.06, .30), (.10, .36), (.25, .40), (.27, .43), (.01, .43)], 'c99a33', seg=36)   # top z=.43
+@prop
+def GoldBox(t):   # low open box with a dark lining, front open to the camera
+    t.box((0, 0, .02), (.52, .36, .04), 'c99a33', .01); [t.box((sx * .245, 0, .08), (.03, .36, .10), 'c99a33', .01) for sx in (-1, 1)]; t.box((0, .165, .17), (.52, .03, .30), 'c99a33', .01); t.box((0, .146, .18), (.44, .012, .24), '5b1f2a', .004); t.box((0, -.17, .06), (.52, .03, .05), 'c99a33', .01); t.box((0, 0, .045), (.46, .30, .02), '5b1f2a', .004)
+@prop
+def Bowl(t): t.lathe([(.05, 0), (.06, .015), (.10, .05), (.125, .10), (.115, .10), (.09, .055), (.01, .03)], 'd0a23a', seg=28)
+@prop
+def Palace(t):   # wooden palace, 5 wide, tiered spire 5 high
+    r, r2, g, w = '8f3527', '74291f', 'd0a23a', 'b0603a'
+    t.box((0, 0, .15), (5.2, 2.2, .30), 'd9cdb6', .02); t.box((0, .1, .75), (4.6, 1.7, .95), w, .01); [t.box((-2.2 + .55 * i, -.80, .75), (.09, .09, .95), g, .01) for i in range(9)]; t.box((0, -.79, .68), (.52, .06, .80), '3a1a16', .01); t.box((0, -1.25, .09), (1.1, .5, .18), 'cbbfa6', .02)
+    roof = lambda x, z, a, d, h: (t.poly([(-a, 0), (a, 0), (a * .72, h), (-a * .72, h)], d, r, 'xz', (x, .1, z)), t.box((x, .1 - d / 2 - .01, z + .02), (2 * a, .03, .05), g, .005))
+    roof(0, 1.22, 2.55, 2.0, .34); roof(0, 1.62, 1.75, 1.5, .30); [roof(sx * 1.9, 1.56, .42, 1.0, .26) for sx in (-1, 1)]
+    z = 1.92
+    for i in range(7): a = .62 - .078 * i; t.box((0, .1, z + .07), (a * 1.1, a * 1.1, .16), w, .005); t.poly([(-a, 0), (a, 0), (a * .62, .17), (-a * .62, .17)], a * 1.9, r if i % 2 else r2, 'xz', (0, .1, z + .14)); t.box((0, .1 - a * .96, z + .15), (2 * a, .02, .03), g, .003); z += .31
+    t.lathe([(.10, 0), (.07, .14), (.035, .32), (.05, .36), (.012, .72), (.002, .80)], g, (0, .1, z), seg=18)
+@prop
+def GateWall(t): t.box((0, 0, .35), (9, .3, .70), 'b5654a', .02); [t.box((-4.3 + .43 * i, 0, .78), (.22, .3, .18), 'b5654a', .02) for i in range(21)]
+@prop
+def Crown(t):   # gold crown with arches, purple cap, small stones (none is a big ruby); .34 wide, .40 high
+    g = 'd9ac45'; t.lathe([(.165, 0), (.172, .01), (.172, .07), (.165, .08), (.155, .08), (.155, 0)], g, seg=40); t.lathe([(.172, -.006), (.180, .004), (.172, .014)], 'f3eee2', seg=40); t.ball((0, 0, .13), (.145, .145, .13), '51356e', seg=26, rings=14)
+    for k in range(8): a = math.tau * k / 8 - math.pi / 2; t.ball((.176 * math.cos(a), .176 * math.sin(a), .042), (.018, .018, .022), ('2f8f63', '3566b0')[k % 2], seg=10, rings=7); t.box((.166 * math.cos(a), .166 * math.sin(a), .105), (.05, .05, .06), g, .012, Matrix.Rotation(a, 3, 'Z')); t.ball((.176 * math.cos(a), .176 * math.sin(a), .125), .012, 'f7f6f0', seg=8, rings=6)
+    for k in range(4): a = math.tau * k / 8 * 1 + math.pi / 8; t.tube([(.165 * math.cos(q) * math.cos(a), .165 * math.cos(q) * math.sin(a), .09 + .19 * math.sin(q)) for q in [math.pi * i / 20 for i in range(21)]], .012, g, 8, (-math.sin(a), math.cos(a), 0))
+    t.ball((0, 0, .305), .030, g, seg=14, rings=10); t.box((0, 0, .36), (.018, .018, .07), g, .004); t.box((0, 0, .365), (.055, .018, .018), g, .004)
+@prop
+def GlassCase(t):   # stand .50 high, thin frame above
+    t.box((0, 0, .25), (.52, .40, .50), '4a3f45', .012); k = 'b8a270'; [t.box((sx * .25, sy * .19, .72), (.014, .014, .42), k, .002) for sx in (-1, 1) for sy in (-1, 1)]; [t.box((0, sy * .19, z), (.51, .014, .014), k, .002) for sy in (-1, 1) for z in (.51, .93)]; [t.box((sx * .25, 0, z), (.014, .39, .014), k, .002) for sx in (-1, 1) for z in (.51, .93)]
+@prop
+def ClockTower(t):   # tall tower with a clock, 5.4 high
+    c, c2 = 'c9b48a', 'a8936a'; t.box((0, 0, 1.7), (.80, .80, 3.4), c, .02); [t.box((x, -.41, 1.6), (.05, .03, 3.0), c2, .005) for x in (-.36, -.18, 0, .18, .36)]; t.box((0, 0, 3.75), (.95, .95, .80), c, .02); t.poly(circle(.34, 30), .04, 'f4efdf', 'xz', (0, -.49, 3.75)); t.box((0, -.52, 3.86), (.035, .02, .24), '33261c', .004); t.box((.07, -.52, 3.75), (.17, .02, .035), '33261c', .004); t.box((0, 0, 4.22), (1.02, 1.02, .10), c2, .01); t.lathe([(.60, 0), (.42, .35), (.05, 1.15), (.01, 1.3)], '56645e', (0, 0, 4.27), seg=4)

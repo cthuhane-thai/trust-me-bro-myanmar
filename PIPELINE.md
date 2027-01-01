@@ -8,7 +8,7 @@ Metal From The Sky, Ghost Ship, Meat Rain, City That Does Not Exist, Emu War. Th
 ## Next videos (hooks made stronger 2026-12-31)
 | Episode | Kind | Status |
 |---|---|---|
-| 08 Nga Mauk Ruby | Myanmar | finished 2027-01-01, waiting for the user to accept it |
+| 08 Nga Mauk Ruby | Myanmar | finished and accepted 2027-01-01 |
 | 09 Buried Spitfires | Myanmar | script ready |
 | 10 Hacked TV 1987 | World | script ready |
 | 11 Wow Signal | World | script ready |
