@@ -5,15 +5,20 @@ Rewritten 2026-12-31. How a video is made (style, hooks, voice, look, laptop rul
 ## Finished videos (in READY TO POST)
 Metal From The Sky, Ghost Ship, Meat Rain, City That Does Not Exist, Emu War. The user posts them and says the serious ones do well on Facebook.
 
-## Next videos (hooks made stronger 2026-12-31)
+## Next videos, in this order (strongest facts first, 2027-01-01)
 | Episode | Kind | Status |
 |---|---|---|
 | 08 Nga Mauk Ruby | Myanmar | finished and accepted 2027-01-01 |
 | 09 Buried Spitfires | Myanmar | scenes checked; voice and test film running |
+| 17 Man From No Country | World, rare | next: script ready, checked by the critic |
+| 14 Dinosaur Tail in Amber | Myanmar, rare | script ready, checked by the critic |
+| 18 Village That Fell Asleep | World, rare | script ready, checked by the critic |
+| 16 Sea Children of Myeik | Myanmar, rare | script ready, checked by the critic |
 | 10 Hacked TV 1987 | World | script ready |
+| 15 Stolen Walls of Bagan | Myanmar, rare | script ready, checked by the critic |
 | 11 Wow Signal | World | script ready |
-| 12 Lake of No Return | Myanmar, rare | script draft: open the sources, critic |
 | 13 Ramree Crocodiles | Myanmar, rare | script draft: open the sources, critic |
+| 12 Lake of No Return | Myanmar, rare | last, weaker story; script draft: open the sources, critic |
 
 The user's goal (2026-12-28) is 4 videos a day, 2 from Myanmar and 2 from the world. With the laptop rules the real speed must be measured first; quality and the laptop come before the number.
 

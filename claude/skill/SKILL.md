@@ -42,6 +42,7 @@ How to make a strong hook:
 - Test: would it still be true if a careful viewer checked the source? If not, change it.
 
 ## Grow the audience (user, 2026-12-31: the serious videos work)
+- **Interesting facts in almost every line** (user, 2027-01-01): collect about 10 surprising checked facts first, keep the best, and drop a topic that has fewer than 6. No filler lines.
 - **Rare topics first:** stories most Burmese viewers have not heard, with a real unanswered question and good sources. Mix Myanmar and world stories. Check that the page has not told it.
 - End with a question that two people can answer differently. No "share this or else", no begging, no false promise.
 - First line of the post = the hook in other words. The sources go in the first comment.
