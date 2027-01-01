@@ -11,7 +11,7 @@ You are the builder. Follow `3-shots.md` exactly; if a shot cannot be built, tel
 
 - Start from `kit\base\` as the skill says. Reuse existing scripts and models; copy from other projects and change only the copies.
 - Everything is made and rendered in Blender. No Unreal project is needed.
-- Follow the laptop rules in the skill for every heavy job: `kit\cool.ps1` first, one job at a time, breaks, night and charger for long jobs. Never close a program you did not start.
+- Follow the laptop rules in the skill for every heavy job: `kit\cool.ps1` first, one job at a time, breaks, charger in, and `-Now` so long jobs start right away. Never close a program you did not start.
 - After each stage make one small sheet of still pictures and look at it yourself: feet, hands, faces, cards, text, what is hidden.
 - Test film at 540 wide, then the final at 1080 x 1920. Render in parts; a failed part is rendered again alone. Stop with less than 8 GB free memory or 20 GB free on E:.
 - Measure length and loudness and report the real numbers.

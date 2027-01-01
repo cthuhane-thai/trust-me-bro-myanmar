@@ -69,7 +69,7 @@ Hook, what happened, what people believe, the clues, what is really known, what 
 - Fab or other assets only if no credit is needed (Fab Standard License, never CC-BY, not marked No AI).
 
 ## Voice
-Voice C (`E:\VoxCPM2\voice\host_C.wav`), calm and serious, for all videos; free. Run from the project folder at night:
+Voice C (`E:\VoxCPM2\voice\host_C.wav`), calm and serious, for all videos; free. Run from the project folder:
 - Set `CALM=1`, `HF_HOME=E:\VoxCPM2\hf`, `TMP` and `TEMP=E:\VoxCPM2\tmp`, `PYTHONIOENCODING=utf-8`, then `E:\VoxCPM2\env\Scripts\python.exe tools\act_voice.py "<episode>" "final voice"`. About 1 hour or more; needs 12 GB of free memory; finished lines are skipped on a restart.
 - The Thiha voice (`tools\human_voice.py`) is only a timing guide. Never use it in a finished video.
 
@@ -79,7 +79,7 @@ Voice C (`E:\VoxCPM2\voice\host_C.wav`), calm and serious, for all videos; free.
 3. `kit\cool.ps1` before every heavy job; it waits while the laptop is 85 C or more, the graphics card 80 C or more, or another heavy job runs. `-Check` only shows the state.
 4. Lower priority from the start (built into `run.ps1` and `vox.py`).
 5. Light settings when joining the film; smaller surface pictures except in close-ups.
-6. Voice and final render at night, 22:00 to 06:00, with the charger in: `cool.ps1 -Long`. By day: scripts, scene code, small check pictures. `-Now` only when the user asks for it by day.
+6. Start the voice and the renders right away, day or night, with the charger in: `cool.ps1 -Long -Now`, `render_parts.ps1 -Now`. Never make the user wait for the night (user, 2027-01-01). Rules 1 to 5 stay on.
 
 ## Steps
 | Step | Do | Check |
@@ -91,10 +91,10 @@ Voice C (`E:\VoxCPM2\voice\host_C.wav`), calm and serious, for all videos; free.
 | 5. Scene code | Copy `kit\base\` to `<episode>\build2\`, make empty `pics\` and `parts\`, write the new parts (below) | Code check passes |
 | 6. Timing guide | `python tools\human_voice.py "<episode>" "guide voice - Thiha"`, then in build2 `python times.py .. "guide voice - Thiha"` and `python cards1.py` | Length; subtitles at most two lines |
 | 7. Check pictures | `queue.ps1 "sheet:S01-S08"` and so on; look at every scene | Hands, faces, cards, text, nothing hidden |
-| 8. Voice (night) | Voice C, then a 2-minute break | Every line passed, length |
+| 8. Voice | Voice C, then a 2-minute break | Every line passed, length |
 | 9. Rebuild | `rebuild.ps1 -Voice "final voice"`, `python check_mix.py`, sheets again | Loudness, timing |
 | 10. Test film | `render_parts.ps1 -Width 540` | Sync, dark or frozen pictures |
-| 11. Final (night) | `render_parts.ps1 -Width 1080` | Length, loudness, sync, text, logo |
+| 11. Final | `render_parts.ps1 -Width 1080 -Now` | Length, loudness, sync, text, logo |
 | 12. Deliver | `READY TO POST\<episode>\`: video, `facebook post.txt`, `first comment.txt` with sources | Tell the user it is ready |
 | 13. After "I accept it" | Show the used files and sizes, get a yes, delete them; push the workflow | Final video still opens |
 
